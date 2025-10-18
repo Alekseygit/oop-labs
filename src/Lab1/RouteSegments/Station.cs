@@ -14,7 +14,7 @@ public sealed class Station : IRouteSegment
         Loaded = loaded;
     }
 
-    public SimulationResult Run(Train train, Integrator integrator)
+    public SimulationResult Run(Train train)
     {
         return train.Speed > SpeedLimit ? SimulationResult.Fail(Time.Zero(), FailReason.SpeedLimitExceeded) : SimulationResult.Ok(Loaded);
     }

@@ -32,8 +32,7 @@ public class TestsFromTask
                 new PowerRoad(new Distance(10), new Force(1000)),
                 new Road(new Distance(20)),
             },
-            endSpeedLimit: new Speed(100),
-            integrator: new Integrator());
+            endSpeedLimit: new Speed(100));
 
         SimulationResult r = route.Run(train);
 
@@ -51,8 +50,7 @@ public class TestsFromTask
                 new PowerRoad(new Distance(10), new Force(1000)),
                 new Road(new Distance(10)),
             },
-            endSpeedLimit: new Speed(1),
-            integrator: new Integrator());
+            endSpeedLimit: new Speed(1));
 
         SimulationResult r = route.Run(train);
 
@@ -73,8 +71,7 @@ public class TestsFromTask
                 new Station(new Speed(20000), new Time(10)),
                 new Road(new Distance(10)),
             },
-            endSpeedLimit: new Speed(10000),
-            integrator: new Integrator());
+            endSpeedLimit: new Speed(10000));
 
         SimulationResult r = route.Run(train);
 
@@ -93,8 +90,7 @@ public class TestsFromTask
                 new Station(new Speed(2), new Time(10)),
                 new Road(new Distance(10)),
             },
-            endSpeedLimit: new Speed(10000),
-            integrator: new Integrator());
+            endSpeedLimit: new Speed(10000));
 
         SimulationResult r = route.Run(train);
 
@@ -115,8 +111,7 @@ public class TestsFromTask
                 new Station(new Speed(2000), new Time(10)),
                 new Road(new Distance(10)),
             },
-            endSpeedLimit: new Speed(1),
-            integrator: new Integrator());
+            endSpeedLimit: new Speed(1));
 
         SimulationResult r = route.Run(train);
 
@@ -141,8 +136,7 @@ public class TestsFromTask
                 new Road(new Distance(1)),
                 new PowerRoad(new Distance(100), new Force(-1000)),
             },
-            endSpeedLimit: new Speed(40),
-            integrator: new Integrator());
+            endSpeedLimit: new Speed(40));
 
         SimulationResult r = route.Run(train);
 
@@ -159,8 +153,7 @@ public class TestsFromTask
             {
                 new Road(new Distance(10)),
             },
-            endSpeedLimit: new Speed(20),
-            integrator: new Integrator());
+            endSpeedLimit: new Speed(20));
 
         SimulationResult r = route.Run(train);
 
@@ -179,8 +172,7 @@ public class TestsFromTask
                 new PowerRoad(new Distance(10), new Force(100)),
                 new PowerRoad(new Distance(10), new Force(-200)),
             },
-            endSpeedLimit: new Speed(20),
-            integrator: new Integrator());
+            endSpeedLimit: new Speed(20));
 
         SimulationResult r = route.Run(train);
 

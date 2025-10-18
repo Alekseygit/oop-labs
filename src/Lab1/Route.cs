@@ -9,13 +9,10 @@ public sealed class Route
 
     private Speed EndSpeedLimit { get; }
 
-    private Integrator Integrator { get; }
-
-    public Route(IEnumerable<IRouteSegment> segments, Speed endSpeedLimit, Integrator integrator)
+    public Route(IEnumerable<IRouteSegment> segments, Speed endSpeedLimit)
     {
         Segments = segments.ToList().AsReadOnly();
         EndSpeedLimit = endSpeedLimit;
-        Integrator = integrator;
     }
 
     public SimulationResult Run(Train train)
@@ -24,7 +21,7 @@ public sealed class Route
 
         foreach (IRouteSegment s in Segments)
         {
-            SimulationResult r = s.Run(train, Integrator);
+            SimulationResult r = s.Run(train);
             total += r.Time;
             if (!r.Success)
             {

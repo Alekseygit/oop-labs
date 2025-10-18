@@ -32,8 +32,31 @@ public sealed class Train
         return true;
     }
 
-    public void SetSpeed(Speed newSpeed)
+    public void SetSpeed(Speed newSpeed) => Speed = newSpeed;
+
+    public SimulationResult Travel(Distance distance)
     {
-        Speed = newSpeed;
+        if (distance.Value == 0) return SimulationResult.OkZero;
+
+        double remaining = distance.Value;
+        var t = new Time(0);
+        Time dt = Dt;
+
+        while (remaining > 0)
+        {
+            Speed vNextSpeed = Speed + new Speed(Accel, dt);
+            if (vNextSpeed < new Speed(0))
+                return SimulationResult.Fail(t, FailReason.NegativeSpeed);
+
+            double ds = vNextSpeed.Value * dt.Value;
+            if (ds <= 0)
+                return SimulationResult.Fail(t, FailReason.NoProgress);
+
+            remaining -= ds;
+            SetSpeed(vNextSpeed);
+            t += dt;
+        }
+
+        return SimulationResult.Ok(t);
     }
 }

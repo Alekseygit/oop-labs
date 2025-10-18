@@ -11,8 +11,8 @@ public class Road : IRouteSegment
         Length = length;
     }
 
-    public SimulationResult Run(Train train, Integrator integrator)
+    public SimulationResult Run(Train train)
     {
-        return integrator.Travel(train, Length);
+        return train.Travel(Length);
     }
 }
