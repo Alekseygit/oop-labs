@@ -4,15 +4,16 @@ public readonly record struct Acceleration
 {
     public double Value { get; }
 
-    public Acceleration(double a)
+    public Acceleration(double acceleration)
     {
-        if (double.IsNaN(a) || double.IsInfinity(a))
-            throw new ArgumentOutOfRangeException(nameof(a));
-        Value = a;
+        if (double.IsNaN(acceleration) || double.IsInfinity(acceleration))
+            throw new ArgumentOutOfRangeException(nameof(acceleration));
+        Value = acceleration;
     }
 
-    public Acceleration(Force f, Mass m)
+    public static Acceleration Create(Force force, Mass mass)
     {
-        this = new(f.Value / m.Value);
+        double value = force.Value / mass.Value;
+        return new Acceleration(value);
     }
 }

@@ -4,11 +4,11 @@ public readonly record struct Time
 {
     public double Value { get; }
 
-    public Time(double t)
+    public Time(double time)
     {
-        if (double.IsNaN(t) || double.IsInfinity(t) || t < 0)
-            throw new ArgumentOutOfRangeException(nameof(t));
-        Value = t;
+        if (double.IsNaN(time) || double.IsInfinity(time) || time < 0)
+            throw new ArgumentOutOfRangeException(nameof(time));
+        Value = time;
     }
 
     public static Time Zero()
@@ -16,5 +16,5 @@ public readonly record struct Time
         return new Time(0);
     }
 
-    public static Time Sum(Time t1, Time t2) => new(t1.Value + t2.Value);
+    public static Time operator +(Time time1, Time time2) => new(time1.Value + time2.Value);
 }

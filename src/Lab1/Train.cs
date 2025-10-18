@@ -2,15 +2,15 @@ namespace Itmo.ObjectOrientedProgramming.Lab1;
 
 public sealed class Train
 {
-    public Mass Mass { get; }
-
     public Speed Speed { get; private set; }
 
     public Acceleration Accel { get; private set; }
 
-    public Force MaxForce { get; }
-
     public Time Dt { get; }
+
+    private Mass Mass { get; }
+
+    private Force MaxForce { get; }
 
     public Train(Mass mass, Force maxForce, Time dt) : this(mass, maxForce, dt, new Speed(0), new Acceleration(0)) { }
 
@@ -23,12 +23,15 @@ public sealed class Train
         Accel = initialAccel;
     }
 
-    public bool TryApplyForce(Force f)
+    public bool TryApplyForce(Force force)
     {
-        if (Math.Abs(f.Value) > Math.Abs(MaxForce.Value)) return false;
-        Accel = new(f, Mass);
+        if (Math.Abs(force.Value) > Math.Abs(MaxForce.Value)) return false;
+        Accel = Acceleration.Create(force, Mass);
         return true;
     }
 
-    public void SetSpeed(Speed newSpeed) => Speed = newSpeed;
+    public void SetSpeed(Speed newSpeed)
+    {
+        Speed = newSpeed;
+    }
 }

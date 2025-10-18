@@ -4,21 +4,21 @@ public readonly record struct Speed
 {
     public double Value { get; }
 
-    public Speed(double s)
+    public Speed(double speed)
     {
-        if (double.IsNaN(s) || double.IsInfinity(s))
-            throw new ArgumentOutOfRangeException(nameof(s));
-        Value = s;
+        if (double.IsNaN(speed) || double.IsInfinity(speed))
+            throw new ArgumentOutOfRangeException(nameof(speed));
+        Value = speed;
     }
 
-    public Speed(Acceleration a, Time t)
+    public Speed(Acceleration acceleration, Time time)
     {
-        this = new(a.Value * t.Value);
+        this = new Speed(acceleration.Value * time.Value);
     }
 
-    public static Speed Sum(Speed s1, Speed s2) => new(s1.Value + s2.Value);
+    public static Speed operator +(Speed speed1, Speed speed2) => new(speed1.Value + speed2.Value);
 
-    public static bool Bigger(Speed s1, Speed s2) => s1.Value > s2.Value;
+    public static bool operator >(Speed speed1, Speed speed2) => speed1.Value > speed2.Value;
 
-    public static bool Less(Speed s1, Speed s2) => s1.Value < s2.Value;
+    public static bool operator <(Speed speed1, Speed speed2) => speed1.Value < speed2.Value;
 }

@@ -4,11 +4,11 @@ public readonly record struct Force
 {
     public double Value { get; }
 
-    public Force(double f)
+    public Force(double force)
     {
-        if (double.IsNaN(f) || double.IsInfinity(f))
-            throw new ArgumentOutOfRangeException(nameof(f));
+        if (double.IsNaN(force) || double.IsInfinity(force))
+            throw new ArgumentOutOfRangeException(nameof(force));
 
-        Value = f;
+        Value = force;
     }
 }

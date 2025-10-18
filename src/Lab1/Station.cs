@@ -2,9 +2,9 @@ namespace Itmo.ObjectOrientedProgramming.Lab1;
 
 public sealed class Station : IRouteSegment
 {
-    public Time Loaded { get; }
+    private Time Loaded { get; }
 
-    public Speed SpeedLimit { get; }
+    private Speed SpeedLimit { get; }
 
     public Station(Speed speedLimit, Time loaded)
     {
@@ -12,13 +12,8 @@ public sealed class Station : IRouteSegment
         Loaded = loaded;
     }
 
-    public SimResult Run(Train train, Integrator integrator)
+    public SimulationResult Run(Train train, Integrator integrator)
     {
-        if (Speed.Bigger(train.Speed, SpeedLimit))
-        {
-            return SimResult.Fail(Time.Zero(), FailReason.SpeedLimitExceeded);
-        }
-
-        return SimResult.Ok(Loaded);
+        return train.Speed > SpeedLimit ? SimulationResult.Fail(Time.Zero(), FailReason.SpeedLimitExceeded) : SimulationResult.Ok(Loaded);
     }
 }
