@@ -1,5 +1,6 @@
 using Itmo.ObjectOrientedProgramming.Lab1.Physics;
 using Itmo.ObjectOrientedProgramming.Lab1.RouteSegments;
+using Itmo.ObjectOrientedProgramming.Lab1.SimulationResults;
 using Xunit;
 using static System.Math;
 
@@ -34,7 +35,7 @@ public class TestsFromTask
             },
             endSpeedLimit: new Speed(100));
 
-        SimulationResult r = route.Run(train);
+        ISimulationResult r = route.Run(train);
 
         Assert.True(r.Success);
     }
@@ -52,7 +53,7 @@ public class TestsFromTask
             },
             endSpeedLimit: new Speed(1));
 
-        SimulationResult r = route.Run(train);
+        ISimulationResult r = route.Run(train);
 
         Assert.False(r.Success);
         Assert.Equal(FailReason.SpeedLimitExceeded, r.Reason);
@@ -73,7 +74,7 @@ public class TestsFromTask
             },
             endSpeedLimit: new Speed(10000));
 
-        SimulationResult r = route.Run(train);
+        ISimulationResult r = route.Run(train);
 
         Assert.True(r.Success);
     }
@@ -92,7 +93,7 @@ public class TestsFromTask
             },
             endSpeedLimit: new Speed(10000));
 
-        SimulationResult r = route.Run(train);
+        ISimulationResult r = route.Run(train);
 
         Assert.False(r.Success);
         Assert.Equal(FailReason.SpeedLimitExceeded, r.Reason);
@@ -113,7 +114,7 @@ public class TestsFromTask
             },
             endSpeedLimit: new Speed(1));
 
-        SimulationResult r = route.Run(train);
+        ISimulationResult r = route.Run(train);
 
         Assert.False(r.Success);
         Assert.Equal(FailReason.SpeedLimitExceeded, r.Reason);
@@ -138,7 +139,7 @@ public class TestsFromTask
             },
             endSpeedLimit: new Speed(40));
 
-        SimulationResult r = route.Run(train);
+        ISimulationResult r = route.Run(train);
 
         Assert.True(r.Success);
     }
@@ -155,7 +156,7 @@ public class TestsFromTask
             },
             endSpeedLimit: new Speed(20));
 
-        SimulationResult r = route.Run(train);
+        ISimulationResult r = route.Run(train);
 
         Assert.False(r.Success);
         Assert.Equal(FailReason.NoProgress, r.Reason);
@@ -174,7 +175,7 @@ public class TestsFromTask
             },
             endSpeedLimit: new Speed(20));
 
-        SimulationResult r = route.Run(train);
+        ISimulationResult r = route.Run(train);
 
         Assert.False(r.Success);
     }

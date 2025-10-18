@@ -1,4 +1,5 @@
 using Itmo.ObjectOrientedProgramming.Lab1.Physics;
+using Itmo.ObjectOrientedProgramming.Lab1.SimulationResults;
 
 namespace Itmo.ObjectOrientedProgramming.Lab1.RouteSegments;
 
@@ -11,7 +12,7 @@ public class Road : IRouteSegment
         Length = length;
     }
 
-    public SimulationResult Run(Train train)
+    public ISimulationResult Run(Train train)
     {
         return train.Travel(Length);
     }

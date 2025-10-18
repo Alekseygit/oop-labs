@@ -1,4 +1,5 @@
 using Itmo.ObjectOrientedProgramming.Lab1.Physics;
+using Itmo.ObjectOrientedProgramming.Lab1.SimulationResults;
 
 namespace Itmo.ObjectOrientedProgramming.Lab1.RouteSegments;
 
@@ -14,7 +15,7 @@ public sealed class PowerRoad : IRouteSegment
         Force = force;
     }
 
-    public SimulationResult Run(Train train)
+    public ISimulationResult Run(Train train)
     {
         return !train.TryApplyForce(Force) ? SimulationResult.Fail(Time.Zero(), FailReason.ForceTooHigh) : train.Travel(Length);
     }

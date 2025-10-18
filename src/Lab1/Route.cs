@@ -1,5 +1,6 @@
 using Itmo.ObjectOrientedProgramming.Lab1.Physics;
 using Itmo.ObjectOrientedProgramming.Lab1.RouteSegments;
+using Itmo.ObjectOrientedProgramming.Lab1.SimulationResults;
 
 namespace Itmo.ObjectOrientedProgramming.Lab1;
 
@@ -15,13 +16,13 @@ public sealed class Route
         EndSpeedLimit = endSpeedLimit;
     }
 
-    public SimulationResult Run(Train train)
+    public ISimulationResult Run(Train train)
     {
         var total = Time.Zero();
 
         foreach (IRouteSegment s in Segments)
         {
-            SimulationResult r = s.Run(train);
+            ISimulationResult r = s.Run(train);
             total += r.Time;
             if (!r.Success)
             {

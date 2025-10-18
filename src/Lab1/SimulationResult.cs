@@ -1,15 +1,16 @@
 using Itmo.ObjectOrientedProgramming.Lab1.Physics;
+using Itmo.ObjectOrientedProgramming.Lab1.SimulationResults;
 
 namespace Itmo.ObjectOrientedProgramming.Lab1;
 
-public readonly record struct SimulationResult(bool Success, Time Time, FailReason Reason = FailReason.None)
+public readonly record struct SimulationResult(bool Success, Time Time, FailReason Reason = FailReason.None) : ISimulationResult
 {
-    public static SimulationResult Ok(Time time)
+    public static ISimulationResult Ok(Time time)
     {
         return new SimulationResult(true, time, FailReason.None);
     }
 
-    public static SimulationResult Fail(Time time, FailReason reason)
+    public static ISimulationResult Fail(Time time, FailReason reason)
     {
         return new SimulationResult(false, time, reason);
     }

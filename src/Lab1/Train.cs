@@ -1,4 +1,5 @@
 using Itmo.ObjectOrientedProgramming.Lab1.Physics;
+using Itmo.ObjectOrientedProgramming.Lab1.SimulationResults;
 
 namespace Itmo.ObjectOrientedProgramming.Lab1;
 
@@ -34,7 +35,7 @@ public sealed class Train
 
     public void SetSpeed(Speed newSpeed) => Speed = newSpeed;
 
-    public SimulationResult Travel(Distance distance)
+    public ISimulationResult Travel(Distance distance)
     {
         if (distance.Value == 0) return SimulationResult.OkZero;
 
