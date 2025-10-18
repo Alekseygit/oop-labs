@@ -1,3 +1,5 @@
+using Itmo.ObjectOrientedProgramming.Lab1.Physics;
+
 namespace Itmo.ObjectOrientedProgramming.Lab1;
 
 public sealed class Train

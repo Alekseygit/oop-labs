@@ -1,3 +1,6 @@
+using Itmo.ObjectOrientedProgramming.Lab1.Physics;
+using Itmo.ObjectOrientedProgramming.Lab1.RouteSegments;
+
 namespace Itmo.ObjectOrientedProgramming.Lab1;
 
 public sealed class Route

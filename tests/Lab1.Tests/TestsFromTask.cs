@@ -1,3 +1,5 @@
+using Itmo.ObjectOrientedProgramming.Lab1.Physics;
+using Itmo.ObjectOrientedProgramming.Lab1.RouteSegments;
 using Xunit;
 using static System.Math;
 

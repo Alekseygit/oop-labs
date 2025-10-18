@@ -1,3 +1,5 @@
+using Itmo.ObjectOrientedProgramming.Lab1.Physics;
+
 namespace Itmo.ObjectOrientedProgramming.Lab1;
 
 public readonly record struct SimulationResult(bool Success, Time Time, FailReason Reason = FailReason.None)

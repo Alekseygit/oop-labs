@@ -1,4 +1,6 @@
-namespace Itmo.ObjectOrientedProgramming.Lab1;
+using Itmo.ObjectOrientedProgramming.Lab1.Physics;
+
+namespace Itmo.ObjectOrientedProgramming.Lab1.RouteSegments;
 
 public class Road : IRouteSegment
 {
