@@ -2,17 +2,11 @@ using Itmo.ObjectOrientedProgramming.Lab1.Physics;
 
 namespace Itmo.ObjectOrientedProgramming.Lab1.SimulationResults;
 
-public readonly record struct RouteRunResult(bool Success, Time Time, FailReason Reason = FailReason.None) : ISimulationResult
+public abstract record RouteRunResult
 {
-    public static ISimulationResult Ok(Time time)
-    {
-        return new RouteRunResult(true, time, FailReason.None);
-    }
+    private RouteRunResult() { }
 
-    public static ISimulationResult Fail(Time time, FailReason reason)
-    {
-        return new RouteRunResult(false, time, reason);
-    }
+    public sealed record Success(Time Time) : RouteRunResult;
 
-    public static readonly ISimulationResult OkZero = new RouteRunResult(true, Time.Zero(), FailReason.None);
+    public sealed record Fail(Time Time, FailReason Reason) : RouteRunResult;
 }

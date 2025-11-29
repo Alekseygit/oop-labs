@@ -16,20 +16,27 @@ public sealed class Route
         EndSpeedLimit = endSpeedLimit;
     }
 
-    public ISimulationResult Run(Train train)
+    public RouteRunResult Run(Train train)
     {
         var total = Time.Zero();
 
         foreach (IRouteSegment s in Segments)
         {
-            ISimulationResult r = s.Run(train);
-            total += r.Time;
-            if (!r.Success)
+            RouteSegmentRunResult result = s.Run(train);
+
+            switch (result)
             {
-                return SimulationResult.Fail(total, r.Reason);
+                case RouteSegmentRunResult.Success segmentSuccess:
+                    total += segmentSuccess.Time;
+                    break;
+                case RouteSegmentRunResult.Fail segmentFail:
+                    total += segmentFail.Time;
+                    return new RouteRunResult.Fail(total, segmentFail.Reason);
             }
         }
 
-        return train.Speed > EndSpeedLimit ? SimulationResult.Fail(total, FailReason.SpeedLimitExceeded) : SimulationResult.Ok(total);
+        return train.Speed > EndSpeedLimit
+            ? new RouteRunResult.Fail(total, FailReason.SpeedLimitExceeded)
+            : new RouteRunResult.Success(total);
     }
 }

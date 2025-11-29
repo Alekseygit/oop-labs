@@ -2,7 +2,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab1;
 
 public enum FailReason
 {
-    None = 0,
+    None,
     NegativeSpeed,
     NoProgress,
     ForceTooHigh,

@@ -5,18 +5,18 @@ namespace Itmo.ObjectOrientedProgramming.Lab1.RouteSegments;
 
 public sealed class Station : IRouteSegment
 {
-    private Time Loaded { get; }
+    private readonly Time _loaded;
 
-    private Speed SpeedLimit { get; }
+    private readonly Speed _speedLimit;
 
     public Station(Speed speedLimit, Time loaded)
     {
-        SpeedLimit = speedLimit;
-        Loaded = loaded;
+        _speedLimit = speedLimit;
+        _loaded = loaded;
     }
 
-    public ISimulationResult Run(Train train)
+    public RouteSegmentRunResult Run(Train train)
     {
-        return train.Speed > SpeedLimit ? SimulationResult.Fail(Time.Zero(), FailReason.SpeedLimitExceeded) : SimulationResult.Ok(Loaded);
+        return train.Speed > _speedLimit ? new RouteSegmentRunResult.Fail(Time.Zero(), FailReason.SpeedLimitExceeded) : new RouteSegmentRunResult.Success(_loaded);
     }
 }

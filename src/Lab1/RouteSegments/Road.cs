@@ -12,7 +12,7 @@ public class Road : IRouteSegment
         Length = length;
     }
 
-    public ISimulationResult Run(Train train)
+    public RouteSegmentRunResult Run(Train train)
     {
         return train.Travel(Length);
     }

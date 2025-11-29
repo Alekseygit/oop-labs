@@ -6,27 +6,15 @@ using static System.Math;
 
 namespace Itmo.ObjectOrientedProgramming.Lab1.Tests;
 
-public class TestsFromTask
+public class RouteTests
 {
-    public static Train CreateTrain(
-        double massKg = 1000,
-        double maxForce = 10000,
-        double dtSec = 0.1,
-        double initialSpeed = 0,
-        double initialAccel = 0)
-    {
-        var mass = new Mass(massKg);
-        var maxF = new Force(maxForce);
-        var dt = new Time(dtSec);
-        var v0 = new Speed(Max(0, initialSpeed));
-        var a0 = new Acceleration(initialAccel);
-        return new Train(mass, maxF, dt, v0, a0);
-    }
-
     [Fact]
     public void PowerRoadThenRoad_Success()
     {
+        // Arrange
         Train train = CreateTrain();
+
+        // Act
         var route = new Route(
             new IRouteSegment[]
             {
@@ -35,16 +23,19 @@ public class TestsFromTask
             },
             endSpeedLimit: new Speed(100));
 
-        ISimulationResult r = route.Run(train);
+        RouteRunResult result = route.Run(train);
 
-        Assert.True(r.Success);
+        // Assert
+        RouteRunResult.Success success = Assert.IsType<RouteRunResult.Success>(result);
     }
 
     [Fact]
     public void SpeedLimitOfRouteExceeded_Fail()
     {
+        // Arrange
         Train train = CreateTrain();
 
+        // Act
         var route = new Route(
             new IRouteSegment[]
             {
@@ -53,17 +44,20 @@ public class TestsFromTask
             },
             endSpeedLimit: new Speed(1));
 
-        ISimulationResult r = route.Run(train);
+        RouteRunResult result = route.Run(train);
 
-        Assert.False(r.Success);
-        Assert.Equal(FailReason.SpeedLimitExceeded, r.Reason);
+        // Assert
+        RouteRunResult.Fail fail = Assert.IsType<RouteRunResult.Fail>(result);
+        Assert.Equal(FailReason.SpeedLimitExceeded, fail.Reason);
     }
 
     [Fact]
     public void PowerRoadThenRoadAndStation_Success()
     {
+        // Arrange
         Train train = CreateTrain();
 
+        // Act
         var route = new Route(
             new IRouteSegment[]
             {
@@ -74,16 +68,19 @@ public class TestsFromTask
             },
             endSpeedLimit: new Speed(10000));
 
-        ISimulationResult r = route.Run(train);
+        RouteRunResult result = route.Run(train);
 
-        Assert.True(r.Success);
+        // Assert
+        RouteRunResult.Success success = Assert.IsType<RouteRunResult.Success>(result);
     }
 
     [Fact]
     public void SpeedLimitOfStationExceeded_Fail()
     {
+        // Arrange
         Train train = CreateTrain();
 
+        // Act
         var route = new Route(
             new IRouteSegment[]
             {
@@ -93,17 +90,20 @@ public class TestsFromTask
             },
             endSpeedLimit: new Speed(10000));
 
-        ISimulationResult r = route.Run(train);
+        RouteRunResult result = route.Run(train);
 
-        Assert.False(r.Success);
-        Assert.Equal(FailReason.SpeedLimitExceeded, r.Reason);
+        // Assert
+        RouteRunResult.Fail fail = Assert.IsType<RouteRunResult.Fail>(result);
+        Assert.Equal(FailReason.SpeedLimitExceeded, fail.Reason);
     }
 
     [Fact]
     public void SpeedOnlyRouteLimitExceeded_Fail()
     {
+        // Arrange
         Train train = CreateTrain();
 
+        // Act
         var route = new Route(
             new IRouteSegment[]
             {
@@ -114,17 +114,20 @@ public class TestsFromTask
             },
             endSpeedLimit: new Speed(1));
 
-        ISimulationResult r = route.Run(train);
+        RouteRunResult result = route.Run(train);
 
-        Assert.False(r.Success);
-        Assert.Equal(FailReason.SpeedLimitExceeded, r.Reason);
+        // Assert
+        RouteRunResult.Fail fail = Assert.IsType<RouteRunResult.Fail>(result);
+        Assert.Equal(FailReason.SpeedLimitExceeded, fail.Reason);
     }
 
     [Fact]
     public void SpeedLimitExceededOnlyOnRoads_Success()
     {
+        // Arrange
         Train train = CreateTrain(initialSpeed: 1);
 
+        // Act
         var route = new Route(
             new IRouteSegment[]
             {
@@ -139,16 +142,19 @@ public class TestsFromTask
             },
             endSpeedLimit: new Speed(40));
 
-        ISimulationResult r = route.Run(train);
+        RouteRunResult result = route.Run(train);
 
-        Assert.True(r.Success);
+        // Assert
+        RouteRunResult.Success success = Assert.IsType<RouteRunResult.Success>(result);
     }
 
     [Fact]
     public void SimpleRoadWithZeroSpeed_Fail()
     {
+        // Arrange
         Train train = CreateTrain();
 
+        // Act
         var route = new Route(
             new IRouteSegment[]
             {
@@ -156,17 +162,20 @@ public class TestsFromTask
             },
             endSpeedLimit: new Speed(20));
 
-        ISimulationResult r = route.Run(train);
+        RouteRunResult result = route.Run(train);
 
-        Assert.False(r.Success);
-        Assert.Equal(FailReason.NoProgress, r.Reason);
+        // Assert
+        RouteRunResult.Fail fail = Assert.IsType<RouteRunResult.Fail>(result);
+        Assert.Equal(FailReason.NoProgress, fail.Reason);
     }
 
     [Fact]
     public void TwoRoadsWithDifferentForces_Fail()
     {
+        // Arrange
         Train train = CreateTrain(massKg: 1000, maxForce: 10000, dtSec: 0.1);
 
+        // Act
         var route = new Route(
             new IRouteSegment[]
             {
@@ -175,8 +184,24 @@ public class TestsFromTask
             },
             endSpeedLimit: new Speed(20));
 
-        ISimulationResult r = route.Run(train);
+        RouteRunResult result = route.Run(train);
 
-        Assert.False(r.Success);
+        // Assert
+        RouteRunResult.Fail fail = Assert.IsType<RouteRunResult.Fail>(result);
+    }
+
+    private static Train CreateTrain(
+        double massKg = 1000,
+        double maxForce = 10000,
+        double dtSec = 0.1,
+        double initialSpeed = 0,
+        double initialAccel = 0)
+    {
+        var mass = new Mass(massKg);
+        var maxF = new Force(maxForce);
+        var dt = new Time(dtSec);
+        var v0 = new Speed(Max(0, initialSpeed));
+        var a0 = new Acceleration(initialAccel);
+        return new Train(mass, maxF, dt, v0, a0);
     }
 }

@@ -4,5 +4,5 @@ namespace Itmo.ObjectOrientedProgramming.Lab1.RouteSegments;
 
 public interface IRouteSegment
 {
-    ISimulationResult Run(Train train);
+    RouteSegmentRunResult Run(Train train);
 }

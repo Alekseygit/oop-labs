@@ -15,8 +15,8 @@ public sealed class PowerRoad : IRouteSegment
         Force = force;
     }
 
-    public ISimulationResult Run(Train train)
+    public RouteSegmentRunResult Run(Train train)
     {
-        return !train.TryApplyForce(Force) ? SimulationResult.Fail(Time.Zero(), FailReason.ForceTooHigh) : train.Travel(Length);
+        return !train.TryApplyForce(Force) ? new RouteSegmentRunResult.Fail(Time.Zero(), FailReason.ForceTooHigh) : train.Travel(Length);
     }
 }
