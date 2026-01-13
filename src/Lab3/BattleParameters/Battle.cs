@@ -49,6 +49,7 @@ public class Battle
         if ((creatureAttacker is null) && (creatureDefender is null))
         {
             _result = new BattleResult.Draw();
+            return;
         }
 
         if (creatureAttacker is null)
