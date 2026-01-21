@@ -1,78 +1,102 @@
-using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands;
 using static System.IO.File;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystems;
 
 public class LocalFilesystem : IFileSystem
 {
-    private bool _isConnected = false;
+    public string? ConnectedPath { get; set; }
 
-    public void Connect(string address, Mode mode)
+    public string? CurrentPath { get; set; }
+
+    public void Connect(string address)
     {
-        if (_isConnected)
-        {
-            throw new InvalidOperationException("Already connected");
-        }
-
-        _isConnected = true;
-        Directory.SetCurrentDirectory(address);
-    }
-
-    public void Disconnect()
-    {
-        if (!_isConnected)
-        {
-            throw new InvalidOperationException("Not connected");
-        }
-
-        _isConnected = false;
+        ConnectedPath = address;
+        CurrentPath = address;
     }
 
     public void FileCopy(string sourcePath, string destinationPath)
     {
-        if (!_isConnected) return;
-        Copy(sourcePath, destinationPath);
+        sourcePath = Path.GetFullPath(sourcePath);
+        destinationPath = Path.GetFullPath(destinationPath);
+        string? directory = Path.GetDirectoryName(destinationPath);
+
+        if (!Directory.Exists(directory))
+        {
+            Directory.CreateDirectory(destinationPath);
+        }
+
+        Copy(sourcePath, destinationPath, true);
     }
 
     public void FileDelete(string path)
     {
-        if (!_isConnected) return;
         string absolutePath = Path.GetFullPath(path);
         Delete(absolutePath);
     }
 
     public void FileMove(string sourcePath, string destinationPath)
     {
-        if (!_isConnected) return;
-        Move(sourcePath, destinationPath);
+        sourcePath = Path.GetFullPath(sourcePath);
+        destinationPath = Path.GetFullPath(destinationPath);
+
+        string? directory = Path.GetDirectoryName(destinationPath);
+        if (!Directory.Exists(directory))
+        {
+            Directory.CreateDirectory(destinationPath);
+        }
+
+        Move(sourcePath, destinationPath, true);
     }
 
     public void FileRename(string path, string name)
     {
-        if (!_isConnected) return;
-        Move(path, name);
+        path = Path.GetFullPath(path);
+        string? directory = Path.GetDirectoryName(path);
+        if (!Directory.Exists(directory))
+            throw new ArgumentException($"Directory {directory} does not exist");
+        string filePath = Path.Combine(directory, name);
+
+        Move(path, filePath, true);
     }
 
-    public void FileShow(string path, Mode mode)
+    public string[] FileShow(string path)
     {
-        if (!_isConnected) return;
-
         // OpenRead(path);
         // ReadAllBytes(path);
         // TODO: make it with separated class
+        path = Path.GetFullPath(path);
         string[] result = File.ReadAllLines(path);
-        Console.WriteLine(result);
+        return result;
     }
 
     public void TreeGoto(string path)
     {
-        if (!_isConnected) return;
-        Directory.SetCurrentDirectory(path);
+        path = Path.GetFullPath(path);
+
+        CurrentPath = path;
     }
 
-    public void TreeList(string path)
+    public void TreeList(int depth)
     {
-        if (!_isConnected) return;
-        string[] result = Directory.GetFileSystemEntries(path);
+        if (CurrentPath is null)
+        {
+            throw new NullReferenceException("CurrentPath is null");
+        }
+
+        Console.WriteLine($"    {Path.GetFileName(CurrentPath) ?? CurrentPath}/");
+
+        if (depth == 0) return;
+
+        string[] directories = Directory.GetDirectories(CurrentPath);
+        foreach (string dir in directories)
+        {
+            TreeList(depth - 1);
+        }
+
+        string[] files = Directory.GetFiles(CurrentPath);
+        foreach (string file in files)
+        {
+            Console.WriteLine($"      {Path.GetFileName(file)}");
+        }
     }
 }

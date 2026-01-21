@@ -1,12 +1,8 @@
-using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands;
-
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystems;
 
 public interface IFileSystem
 {
-    void Connect(string address, Mode mode);
-
-    void Disconnect();
+    void Connect(string address);
 
     void FileCopy(string sourcePath, string destinationPath);
 
@@ -16,9 +12,9 @@ public interface IFileSystem
 
     void FileRename(string path, string name);
 
-    void FileShow(string path, Mode mode);
+    string[] FileShow(string path);
 
     void TreeGoto(string path);
 
-    void TreeList(string path);
+    void TreeList(int depth);
 }

@@ -1,7 +1,6 @@
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands;
 
-public enum Mode
+public enum FileSystemMode
 {
     Local,
-    NotLocal,
 }
