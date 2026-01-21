@@ -5,19 +5,14 @@ namespace Itmo.ObjectOrientedProgramming.Lab3.ConcreteCreatures;
 
 public class AmuletMasterBuilder : ICreatureBuilder
 {
-    private ICreature Creature { get; }
-
-    public AmuletMasterBuilder()
-    {
-        Creature = new CreatureParameters.Creature(new Health(5), new Damage(2));
-        Creature = new MagicShield(Creature);
-        Creature = new AttackMastery(Creature);
-    }
+    private readonly Health _health = new(1);
+    private readonly Damage _damage = new(6);
 
     public ICreature Build()
     {
-        return new AttackMastery(
-            new MagicShield(
-                new CreatureParameters.Creature(new Health(5), new Damage(2))));
+        ICreature creature = new Creature(_health, _damage);
+        creature = new MagicShield(creature);
+        creature = new AttackMastery(creature);
+        return creature;
     }
 }

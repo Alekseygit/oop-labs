@@ -1,17 +1,18 @@
+using Itmo.ObjectOrientedProgramming.Lab3.Abilities;
 using Itmo.ObjectOrientedProgramming.Lab3.CreatureParameters;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.ConcreteCreatures;
 
 public class AngryFighterBuilder : ICreatureBuilder
 {
-    // private ICreature Creature { get; }
-    public AngryFighterBuilder()
-    {
-        // Creature = new Creature.Creature(new Health(1), new Damage(6));
-    }
+    private readonly Health _health = new(1);
+
+    private readonly Damage _damage = new(6);
+
+    private readonly IAbility _ability = new AngryFighterAbility();
 
     public ICreature Build()
     {
-        return new CreatureParameters.Creature(new Health(1), new Damage(6));
+        return new Creature(_health, _damage, _ability);
     }
 }
