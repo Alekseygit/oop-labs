@@ -1,17 +1,11 @@
 using Lab5.Application.Abstractions.Repositories;
 using Lab5.Domain.Operations;
-using Lab5.Infrastructure.Infrastructure.Repositories;
 
 namespace Lab5.Domain.Services;
 
 public class AccountService
 {
     private readonly IBankAccountsRepository _repository;
-
-    public AccountService()
-    {
-        _repository = new BankAccountRepository();
-    }
 
     public AccountService(IBankAccountsRepository repository)
     {

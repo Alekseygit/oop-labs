@@ -1,10 +1,10 @@
-using Lab5.Domain.Session;
+using Lab5.Domain.Sessions;
 
 namespace Lab5.Application.Abstractions.Repositories;
 
 public interface ISessionRepository
 {
-    void Add(Session session);
+    void Add(WorkSession workSession);
 
-    Session TryGetSessionById(Guid sessionId);
+    WorkSession TryGetSessionById(Guid sessionId);
 }

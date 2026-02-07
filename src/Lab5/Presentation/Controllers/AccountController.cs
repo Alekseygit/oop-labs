@@ -1,3 +1,4 @@
+using Lab5.Application.Abstractions.Repositories;
 using Lab5.Domain.Operations;
 using Lab5.Domain.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -10,9 +11,9 @@ public class AccountController : ControllerBase
 {
     private readonly AccountService _accountService;
 
-    public AccountController()
+    public AccountController(IBankAccountsRepository accountRepository)
     {
-        _accountService = new AccountService();
+        _accountService = new AccountService(accountRepository);
     }
 
     [HttpPost("create")]

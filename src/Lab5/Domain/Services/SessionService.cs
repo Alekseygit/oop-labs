@@ -1,5 +1,5 @@
 using Lab5.Application.Abstractions.Repositories;
-using Lab5.Domain.Session;
+using Lab5.Domain.Sessions;
 using Lab5.Infrastructure.Infrastructure.Repositories;
 
 namespace Lab5.Domain.Services;
@@ -29,7 +29,7 @@ public class SessionService
         if (systemPassword != _password)
             throw new UnauthorizedAccessException("wrong system password");
 
-        var session = new AdminSession();
+        var session = new AdminWorkSession();
         _sessionRepository.Add(session);
 
         return session.Id;
@@ -44,7 +44,7 @@ public class SessionService
         if (account.Pin != pin)
             throw new UnauthorizedAccessException("wrong pin");
 
-        var session = new UserSession(accountId);
+        var session = new UserWorkSession(accountId);
         _sessionRepository.Add(session);
 
         return session.Id;

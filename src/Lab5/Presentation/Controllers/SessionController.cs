@@ -1,8 +1,7 @@
 using Lab5.Domain.Services;
-using Lab5.Presentation;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Lab5.Controllers;
+namespace Lab5.Presentation.Controllers;
 
 [ApiController]
 [Route("session")]
