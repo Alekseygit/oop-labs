@@ -1,14 +1,14 @@
 namespace Itmo.ObjectOrientedProgramming.Lab2.Formatters;
 
-public class ConsoleFormatter : IFormatter, IDisposable, IAsyncDisposable
+public class ConsoleFormatter : IFormatter
 {
     private readonly TextWriter _writer;
 
     private readonly MarkdownFormatter _formatter;
 
-    public ConsoleFormatter(TextWriter? writer = null)
+    public ConsoleFormatter()
     {
-        _writer = writer ?? Console.Out;
+        _writer = Console.Out;
         _formatter = new MarkdownFormatter();
     }
 
@@ -32,15 +32,5 @@ public class ConsoleFormatter : IFormatter, IDisposable, IAsyncDisposable
         WriteHeader(message.Header);
         WriteBody(message.Body);
         WriteImportance(message.Importance);
-    }
-
-    public void Dispose()
-    {
-        _writer.Dispose();
-    }
-
-    public async ValueTask DisposeAsync()
-    {
-        await _writer.DisposeAsync();
     }
 }

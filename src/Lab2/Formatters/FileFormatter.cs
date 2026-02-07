@@ -1,33 +1,30 @@
 namespace Itmo.ObjectOrientedProgramming.Lab2.Formatters;
 
-public class FileFormatter : IFormatter, IDisposable, IAsyncDisposable
+public class FileFormatter : IFormatter
 {
-    private readonly TextWriter _writer;
+    private readonly string _filePath;
 
-    public FileFormatter(string filePath, bool append = true)
+    private readonly MarkdownFormatter _formatter;
+
+    public FileFormatter(string filePath)
     {
-        var stream = new FileStream(
-            filePath,
-            append ? FileMode.Append : FileMode.Create,
-            FileAccess.Write,
-            FileShare.Read);
-
-        _writer = new StreamWriter(stream) { AutoFlush = true };
+        _filePath = filePath;
+        _formatter = new MarkdownFormatter();
     }
 
     public void WriteHeader(string header)
     {
-        _writer.WriteLine($"# {header}");
+        File.AppendAllText(_filePath, _formatter.FormatHeader(header));
     }
 
     public void WriteBody(string body)
     {
-        _writer.WriteLine(body);
+        File.AppendAllText(_filePath, _formatter.FormatBody(body));
     }
 
     public void WriteImportance(Importance importance)
     {
-        _writer.WriteLine($"Importance: {importance}");
+        File.AppendAllText(_filePath, _formatter.FormatImportance(importance));
     }
 
     public void WriteMessage(Message message)
@@ -35,15 +32,5 @@ public class FileFormatter : IFormatter, IDisposable, IAsyncDisposable
         WriteHeader(message.Header);
         WriteBody(message.Body);
         WriteImportance(message.Importance);
-    }
-
-    public void Dispose()
-    {
-        _writer.Dispose();
-    }
-
-    public async ValueTask DisposeAsync()
-    {
-        await _writer.DisposeAsync();
     }
 }
