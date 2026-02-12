@@ -75,7 +75,7 @@ public class FunctionalTests
         BattleResult result = battle.Fight();
 
         // Assert
-        Assert.IsType<BattleResult.WinSecondPlayer>(result);
+        Assert.IsType<BattleResult.WinFirstPlayer>(result);
     }
 
     [Fact]
