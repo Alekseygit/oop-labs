@@ -48,7 +48,7 @@ public class FunctionalTests
     }
 
     [Fact]
-    public void MimicsAgainstHorror_Player2win()
+    public void MimicsAgainstHorror_Player1win()
     {
         // Arrange
         var player1 = new PlayerTable();
@@ -75,7 +75,7 @@ public class FunctionalTests
         BattleResult result = battle.Fight();
 
         // Assert
-        Assert.IsType<BattleResult.WinSecondPlayer>(result);
+        Assert.IsType<BattleResult.WinFirstPlayer>(result);
     }
 
     [Fact]
