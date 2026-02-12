@@ -10,7 +10,7 @@ public class SessionService
     private readonly ISessionRepository _sessionRepository;
     private readonly IBankAccountsRepository _accountRepository;
 
-    public SessionService(ISessionRepository sessionRepository,  IBankAccountsRepository accountRepository, string password)
+    public SessionService(ISessionRepository sessionRepository, IBankAccountsRepository accountRepository, string password)
     {
         _sessionRepository = sessionRepository;
         _accountRepository = accountRepository;
