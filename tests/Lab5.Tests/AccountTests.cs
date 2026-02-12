@@ -1,8 +1,8 @@
 using Lab5.Application.Abstractions.Repositories;
+using Lab5.Application.Services;
 using Lab5.Domain.Operations;
-using Lab5.Domain.Services;
 using Lab5.Domain.Sessions;
-using Lab5.Infrastructure.Infrastructure.Repositories;
+using Lab5.Infrastructure.Repositories;
 using Xunit;
 
 namespace Itmo.ObjectOrientedProgramming.Lab5.Tests;

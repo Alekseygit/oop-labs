@@ -1,6 +1,0 @@
-@Lab5.Presentation_HostAddress = http://localhost:5145
-
-GET {{Lab5.Presentation_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###
