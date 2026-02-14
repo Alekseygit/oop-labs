@@ -10,7 +10,7 @@ public class CommandTests
     public void Connect_Success()
     {
         // Arrange
-        string absolutePath = @"/Users/aleksey/Alekseygit";
+        string absolutePath = @"/home/user/documents";
         string command = $"connect {absolutePath} -m local";
         var parser = new Parser();
 
@@ -55,7 +55,7 @@ public class CommandTests
     {
         // Arrange
         string path = @"/home/user/documents";
-        string absolutePath = @"/Users/aleksey/Alekseygit";
+        string absolutePath = @"/home/user/documents";
         string command1 = $"connect {absolutePath} -m local";
         string command2 = $"tree goto {path}";
         var parser = new Parser();
@@ -91,7 +91,7 @@ public class CommandTests
     public void DisconnectAfterConnect_Success()
     {
         // Arrange
-        string absolutePath = @"/Users/aleksey/Alekseygit";
+        string absolutePath = @"/home/user/documents";
         string command1 = $"connect {absolutePath} -m local";
         string command2 = "disconnect";
         var parser = new Parser();
