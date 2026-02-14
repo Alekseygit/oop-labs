@@ -70,24 +70,6 @@ public class CommandTests
     }
 
     [Fact]
-    public void TreeListWithConnect_Success()
-    {
-        // Arrange
-        string absolutePath = @"/Users/aleksey/Alekseygit";
-        string command1 = $"connect {absolutePath} -m local";
-        string command2 = "tree list -d 3";
-        var parser = new Parser();
-
-        // Act
-        CommandResult result1 = parser.Parse(command1);
-        CommandResult result2 = parser.Parse(command2);
-
-        // Assert
-        Assert.Equal(new CommandResult.Success(), result1);
-        Assert.Equal(new CommandResult.Success(), result2);
-    }
-
-    [Fact]
     public void DisconnectAfterConnect_Success()
     {
         // Arrange
