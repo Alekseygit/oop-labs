@@ -34,7 +34,7 @@ public class Parser
 
         ArgumentNullException.ThrowIfNull(command);
 
-        var arguments = command.Split(' ', StringSplitOptions.RemoveEmptyEntries).ToList();
+        List<string> arguments = command.Split(' ', StringSplitOptions.RemoveEmptyEntries).ToList();
 
         ICommand parsedCommand = _handlersChain.IsHandleableCommand(arguments)
             ? _handlersChain.Handle(arguments, _controller)

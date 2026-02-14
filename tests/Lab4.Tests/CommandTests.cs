@@ -32,7 +32,7 @@ public class CommandTests
         CommandResult result = parser.Parse(command);
 
         // Assert
-        Assert.Equal(new CommandResult.Success(),  result);
+        Assert.Equal(new CommandResult.Success(), result);
     }
 
     [Fact]

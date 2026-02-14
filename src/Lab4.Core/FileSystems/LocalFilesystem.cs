@@ -65,7 +65,7 @@ public class LocalFilesystem : IFileSystem
         // ReadAllBytes(path);
         // TODO: make it with separated class
         path = Path.GetFullPath(path);
-        string[] result = File.ReadAllLines(path);
+        string[] result = ReadAllLines(path);
         return result;
     }
 

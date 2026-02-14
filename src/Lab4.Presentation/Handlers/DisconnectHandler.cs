@@ -25,7 +25,7 @@ public class DisconnectHandler : ICommandHandler
     public ICommand Handle(IList<string> arguments, Controller controller)
     {
         return !CanHandle(arguments)
-            ? Next == null ? throw new InvalidOperationException("not a correct command") : Next.Handle(arguments,  controller)
+            ? Next == null ? throw new InvalidOperationException("not a correct command") : Next.Handle(arguments, controller)
             : new Disconnect(controller);
     }
 }

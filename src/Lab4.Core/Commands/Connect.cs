@@ -17,6 +17,6 @@ public sealed class Connect : ICommand
 
     public CommandResult Execute()
     {
-        return _controller.Connect(Address,  FileSystemMode);
+        return _controller.Connect(Address, FileSystemMode);
     }
 }
