@@ -12,9 +12,9 @@ public class AccountController : ControllerBase
 {
     private readonly AccountService _accountService;
 
-    public AccountController(IBankAccountsRepository accountRepository)
+    public AccountController(IBankAccountsRepository accountRepository, IHistoryRepository historyRepository)
     {
-        _accountService = new AccountService(accountRepository);
+        _accountService = new AccountService(accountRepository, historyRepository);
     }
 
     [HttpPost("create")]
@@ -82,7 +82,7 @@ public class AccountController : ControllerBase
     {
         try
         {
-            IReadOnlyCollection<IOperation> operations = _accountService.GetHistory(sessionKey);
+            ICollection<IOperation> operations = _accountService.GetHistory(sessionKey);
 
             return Ok(operations);
         }

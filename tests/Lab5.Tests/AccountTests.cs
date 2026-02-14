@@ -11,11 +11,13 @@ public class AccountTests
 {
     private readonly IBankAccountsRepository _accountsRepository;
     private readonly AccountService _accountService;
+    private readonly IHistoryRepository _historyRepository;
 
     public AccountTests()
     {
         _accountsRepository = new BankAccountRepository();
-        _accountService = new AccountService(_accountsRepository);
+        _historyRepository = new HistoryRepository();
+        _accountService = new AccountService(_accountsRepository, _historyRepository);
     }
 
     [Fact]
