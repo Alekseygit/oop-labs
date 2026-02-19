@@ -1,7 +1,9 @@
-using Lab5.Application.Abstractions.Repositories;
-using Lab5.Application.Contracts;
+using Lab5.Application.Abstractions;
+using Lab5.Application.Contracts.Models;
 using Lab5.Application.Services;
+using Lab5.Domain;
 using Lab5.Domain.Operations;
+using Lab5.Presentation.Http.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Lab5.Presentation.Http.Controllers;
@@ -12,9 +14,9 @@ public class AccountController : ControllerBase
 {
     private readonly AccountService _accountService;
 
-    public AccountController(IBankAccountsRepository accountRepository, IHistoryRepository historyRepository)
+    public AccountController(IPersistenceContext context)
     {
-        _accountService = new AccountService(accountRepository, historyRepository);
+        _accountService = new AccountService(context);
     }
 
     [HttpPost("create")]
@@ -64,12 +66,13 @@ public class AccountController : ControllerBase
     }
 
     [HttpPost("deposit")]
-    public IActionResult Deposit([FromBody] DepositRequest request)
+    public ActionResult<BankAccountDto> Deposit([FromBody] DepositRequest request)
     {
         try
         {
-            _accountService.Deposit(request.SessionKey, request.Amount);
-            return Ok("Deposit success");
+            _accountService.Deposit(request.AccountId, request.Amount);
+            BankAccount account = _accountService.GetAccount(request.AccountId);
+            return Ok(new BankAccountDto(account.Balance, account.Id));
         }
         catch (Exception ex)
         {
@@ -78,7 +81,7 @@ public class AccountController : ControllerBase
     }
 
     [HttpGet("history")]
-    public ActionResult<IReadOnlyCollection<IOperation>> GetHistory([FromQuery] Guid sessionKey)
+    public ActionResult<HistoryDto> GetHistory([FromQuery] Guid sessionKey)
     {
         try
         {

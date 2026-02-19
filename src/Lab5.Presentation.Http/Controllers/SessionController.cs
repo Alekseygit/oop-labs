@@ -1,5 +1,5 @@
-using Lab5.Application.Contracts;
 using Lab5.Application.Services;
+using Lab5.Presentation.Http.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Lab5.Presentation.Http.Controllers;

@@ -1,19 +1,18 @@
-using Lab5.Application.Abstractions.Repositories;
+using Lab5.Application.Abstractions;
+using Lab5.Application.Contracts.Services;
 using Lab5.Domain;
 using Lab5.Domain.Sessions;
 
 namespace Lab5.Application.Services;
 
-public class SessionService
+public class SessionService : ISessionService
 {
     private readonly string _password;
-    private readonly ISessionRepository _sessionRepository;
-    private readonly IBankAccountsRepository _accountRepository;
+    private readonly IPersistenceContext _context;
 
-    public SessionService(ISessionRepository sessionRepository, IBankAccountsRepository accountRepository, string password)
+    public SessionService(IPersistenceContext context, string password)
     {
-        _sessionRepository = sessionRepository;
-        _accountRepository = accountRepository;
+        _context = context;
         _password = password;
     }
 
@@ -23,14 +22,14 @@ public class SessionService
             throw new UnauthorizedAccessException("wrong system password");
 
         var session = new AdminWorkSession();
-        _sessionRepository.Add(session);
+        _context.Sessions.Add(session);
 
         return session.Id;
     }
 
     public Guid CreateUserSession(Guid accountId, string pin)
     {
-        BankAccount? account = _accountRepository.TryGetAccountById(accountId);
+        BankAccount? account = _context.Accounts.TryGetAccountById(accountId);
         if (account is null)
             throw new ArgumentException("account not found");
 
@@ -38,7 +37,7 @@ public class SessionService
             throw new UnauthorizedAccessException("wrong pin");
 
         var session = new UserWorkSession(accountId);
-        _sessionRepository.Add(session);
+        _context.Sessions.Add(session);
 
         return session.Id;
     }

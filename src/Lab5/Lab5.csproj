@@ -9,6 +9,7 @@
     <ItemGroup>
       <ProjectReference Include="..\Lab5.Application.Abstractions\Lab5.Application.Abstractions.csproj" />
       <ProjectReference Include="..\Lab5.Infrastructure\Lab5.Infrastructure.csproj" />
+      <ProjectReference Include="..\Lab5.Presentation.Http\Lab5.Presentation.Http.csproj" />
     </ItemGroup>
 
 </Project>

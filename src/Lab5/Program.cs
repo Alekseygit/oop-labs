@@ -1,12 +1,14 @@
-using Lab5.Application.Abstractions.Repositories;
-using Lab5.Infrastructure.Repositories;
+using Lab5.Application;
+using Lab5.Infrastructure;
+using Lab5.Presentation.Http;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 
-builder.Services.AddSingleton<IHistoryRepository, HistoryRepository>();
-builder.Services.AddSingleton<IBankAccountsRepository, BankAccountRepository>();
-builder.Services.AddSingleton<ISessionRepository, SessionRepository>();
+builder.Services
+    .AddApplication()
+    .AddInfrastructurePersistence()
+    .AddPresentationHttp();
 
 WebApplication app = builder.Build();
 app.MapControllers();

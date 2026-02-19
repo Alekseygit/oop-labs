@@ -1,7 +1,8 @@
-using Lab5.Application.Abstractions.Repositories;
+using Lab5.Application.Abstractions;
 using Lab5.Application.Services;
 using Lab5.Domain.Operations;
 using Lab5.Domain.Sessions;
+using Lab5.Infrastructure;
 using Lab5.Infrastructure.Repositories;
 using Xunit;
 
@@ -9,15 +10,12 @@ namespace Itmo.ObjectOrientedProgramming.Lab5.Tests;
 
 public class AccountTests
 {
-    private readonly IBankAccountsRepository _accountsRepository;
     private readonly AccountService _accountService;
-    private readonly IHistoryRepository _historyRepository;
 
     public AccountTests()
     {
-        _accountsRepository = new BankAccountRepository();
-        _historyRepository = new HistoryRepository();
-        _accountService = new AccountService(_accountsRepository, _historyRepository);
+        IPersistenceContext context = new PersistenceContext(new BankAccountRepository(), new HistoryRepository(), new SessionRepository());
+        _accountService = new AccountService(context);
     }
 
     [Fact]
