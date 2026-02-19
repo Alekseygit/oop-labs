@@ -6,8 +6,6 @@ public readonly record struct Acceleration
 
     public Acceleration(double acceleration)
     {
-        if (double.IsNaN(acceleration) || double.IsInfinity(acceleration))
-            throw new ArgumentOutOfRangeException(nameof(acceleration));
         Value = acceleration;
     }
 

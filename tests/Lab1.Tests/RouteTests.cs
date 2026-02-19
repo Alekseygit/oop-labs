@@ -26,7 +26,7 @@ public class RouteTests
         RouteRunResult result = route.Run(train);
 
         // Assert
-        RouteRunResult.Success success = Assert.IsType<RouteRunResult.Success>(result);
+        Assert.IsType<RouteRunResult.Success>(result);
     }
 
     [Fact]

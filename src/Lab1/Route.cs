@@ -6,9 +6,9 @@ namespace Itmo.ObjectOrientedProgramming.Lab1;
 
 public sealed class Route
 {
-    private IReadOnlyList<IRouteSegment> Segments { get; }
+    public IReadOnlyList<IRouteSegment> Segments { get; }
 
-    private Speed EndSpeedLimit { get; }
+    public Speed EndSpeedLimit { get; }
 
     public Route(IEnumerable<IRouteSegment> segments, Speed endSpeedLimit)
     {

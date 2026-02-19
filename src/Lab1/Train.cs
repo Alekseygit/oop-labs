@@ -11,16 +11,14 @@ public sealed class Train
 
     public Time DeltaTime { get; }
 
-    private Mass Mass { get; }
+    private readonly Mass _mass;
 
-    private Force MaxForce { get; }
-
-    public Train(Mass mass, Force maxForce, Time deltaTime) : this(mass, maxForce, deltaTime, new Speed(0), new Acceleration(0)) { }
+    private readonly Force _maxForce;
 
     public Train(Mass mass, Force maxForce, Time deltaTime, Speed initialSpeed, Acceleration initialAcceleration)
     {
-        Mass = mass;
-        MaxForce = maxForce;
+        _mass = mass;
+        _maxForce = maxForce;
         DeltaTime = deltaTime;
         Speed = initialSpeed;
         Acceleration = initialAcceleration;
@@ -28,8 +26,8 @@ public sealed class Train
 
     public bool TryApplyForce(Force force)
     {
-        if (Math.Abs(force.Value) > Math.Abs(MaxForce.Value)) return false;
-        Acceleration = Acceleration.Create(force, Mass);
+        if (Math.Abs(force.Value) > Math.Abs(_maxForce.Value)) return false;
+        Acceleration = Acceleration.Create(force, _mass);
         return true;
     }
 
@@ -44,24 +42,24 @@ public sealed class Train
             return new RouteSegmentRunResult.Success(Time.Zero());
 
         double remaining = distance.Value;
-        var t = new Time(0);
-        Time dt = DeltaTime;
+        var spentTime = new Time(0);
+        Time interval = DeltaTime;
 
         while (remaining > 0)
         {
-            Speed vNextSpeed = Speed + new Speed(Acceleration, dt);
-            if (vNextSpeed < new Speed(0))
-                return new RouteSegmentRunResult.Fail(t, FailReason.NegativeSpeed);
+            Speed nextSpeed = Speed + new Speed(Acceleration, interval);
+            if (nextSpeed < new Speed(0))
+                return new RouteSegmentRunResult.Fail(spentTime, FailReason.NegativeSpeed);
 
-            double ds = vNextSpeed.Value * dt.Value;
-            if (ds <= 0)
-                return new RouteSegmentRunResult.Fail(t, FailReason.NoProgress);
+            double passedDistance = nextSpeed.Value * interval.Value;
+            if (passedDistance <= 0)
+                return new RouteSegmentRunResult.Fail(spentTime, FailReason.NoProgress);
 
-            remaining -= ds;
-            SetSpeed(vNextSpeed);
-            t += dt;
+            remaining -= passedDistance;
+            SetSpeed(nextSpeed);
+            spentTime += interval;
         }
 
-        return new RouteSegmentRunResult.Success(t);
+        return new RouteSegmentRunResult.Success(spentTime);
     }
 }
