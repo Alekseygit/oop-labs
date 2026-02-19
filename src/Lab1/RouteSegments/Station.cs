@@ -1,3 +1,4 @@
+using Itmo.ObjectOrientedProgramming.Lab1.FailReasons;
 using Itmo.ObjectOrientedProgramming.Lab1.Physics;
 using Itmo.ObjectOrientedProgramming.Lab1.SimulationResults;
 
@@ -17,6 +18,6 @@ public sealed class Station : IRouteSegment
 
     public RouteSegmentRunResult Run(Train train)
     {
-        return train.Speed > _speedLimit ? new RouteSegmentRunResult.Fail(Time.Zero(), FailReason.SpeedLimitExceeded) : new RouteSegmentRunResult.Success(_loaded);
+        return train.Speed > _speedLimit ? new RouteSegmentRunResult.Fail(Time.Zero(), new SpeedLimitExceeded()) : new RouteSegmentRunResult.Success(_loaded);
     }
 }

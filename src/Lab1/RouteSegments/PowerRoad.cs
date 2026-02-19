@@ -1,3 +1,4 @@
+using Itmo.ObjectOrientedProgramming.Lab1.FailReasons;
 using Itmo.ObjectOrientedProgramming.Lab1.Physics;
 using Itmo.ObjectOrientedProgramming.Lab1.SimulationResults;
 
@@ -17,6 +18,6 @@ public sealed class PowerRoad : IRouteSegment
 
     public RouteSegmentRunResult Run(Train train)
     {
-        return !train.TryApplyForce(Force) ? new RouteSegmentRunResult.Fail(Time.Zero(), FailReason.ForceTooHigh) : train.Travel(Length);
+        return !train.TryApplyForce(Force) ? new RouteSegmentRunResult.Fail(Time.Zero(), new ForceTooHigh()) : train.Travel(Length);
     }
 }

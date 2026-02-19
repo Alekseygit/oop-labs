@@ -1,3 +1,4 @@
+using Itmo.ObjectOrientedProgramming.Lab1.FailReasons;
 using Itmo.ObjectOrientedProgramming.Lab1.Physics;
 using Itmo.ObjectOrientedProgramming.Lab1.RouteSegments;
 using Itmo.ObjectOrientedProgramming.Lab1.SimulationResults;
@@ -36,7 +37,7 @@ public sealed class Route
         }
 
         return train.Speed > EndSpeedLimit
-            ? new RouteRunResult.Fail(total, FailReason.SpeedLimitExceeded)
+            ? new RouteRunResult.Fail(total, new SpeedLimitExceeded("on the end of the route"))
             : new RouteRunResult.Success(total);
     }
 }

@@ -1,3 +1,4 @@
+using Itmo.ObjectOrientedProgramming.Lab1.FailReasons;
 using Itmo.ObjectOrientedProgramming.Lab1.Physics;
 using Itmo.ObjectOrientedProgramming.Lab1.SimulationResults;
 
@@ -49,11 +50,11 @@ public sealed class Train
         {
             Speed nextSpeed = Speed + new Speed(Acceleration, interval);
             if (nextSpeed < new Speed(0))
-                return new RouteSegmentRunResult.Fail(spentTime, FailReason.NegativeSpeed);
+                return new RouteSegmentRunResult.Fail(spentTime, new NegativeSpeed());
 
             double passedDistance = nextSpeed.Value * interval.Value;
             if (passedDistance <= 0)
-                return new RouteSegmentRunResult.Fail(spentTime, FailReason.NoProgress);
+                return new RouteSegmentRunResult.Fail(spentTime, new NoProgress());
 
             remaining -= passedDistance;
             SetSpeed(nextSpeed);

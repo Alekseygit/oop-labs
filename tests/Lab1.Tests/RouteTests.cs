@@ -1,3 +1,4 @@
+using Itmo.ObjectOrientedProgramming.Lab1.FailReasons;
 using Itmo.ObjectOrientedProgramming.Lab1.Physics;
 using Itmo.ObjectOrientedProgramming.Lab1.RouteSegments;
 using Itmo.ObjectOrientedProgramming.Lab1.SimulationResults;
@@ -48,7 +49,7 @@ public class RouteTests
 
         // Assert
         RouteRunResult.Fail fail = Assert.IsType<RouteRunResult.Fail>(result);
-        Assert.Equal(FailReason.SpeedLimitExceeded, fail.Reason);
+        Assert.True(fail.Reason is SpeedLimitExceeded);
     }
 
     [Fact]
@@ -94,7 +95,7 @@ public class RouteTests
 
         // Assert
         RouteRunResult.Fail fail = Assert.IsType<RouteRunResult.Fail>(result);
-        Assert.Equal(FailReason.SpeedLimitExceeded, fail.Reason);
+        Assert.True(fail.Reason is SpeedLimitExceeded);
     }
 
     [Fact]
@@ -118,7 +119,7 @@ public class RouteTests
 
         // Assert
         RouteRunResult.Fail fail = Assert.IsType<RouteRunResult.Fail>(result);
-        Assert.Equal(FailReason.SpeedLimitExceeded, fail.Reason);
+        Assert.True(fail.Reason is SpeedLimitExceeded);
     }
 
     [Fact]
@@ -166,7 +167,7 @@ public class RouteTests
 
         // Assert
         RouteRunResult.Fail fail = Assert.IsType<RouteRunResult.Fail>(result);
-        Assert.Equal(FailReason.NoProgress, fail.Reason);
+        Assert.True(fail.Reason is NoProgress);
     }
 
     [Fact]

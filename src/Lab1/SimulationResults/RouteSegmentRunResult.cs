@@ -1,3 +1,4 @@
+using Itmo.ObjectOrientedProgramming.Lab1.FailReasons;
 using Itmo.ObjectOrientedProgramming.Lab1.Physics;
 
 namespace Itmo.ObjectOrientedProgramming.Lab1.SimulationResults;
@@ -8,5 +9,5 @@ public abstract record RouteSegmentRunResult
 
     public sealed record Success(Time Time) : RouteSegmentRunResult;
 
-    public sealed record Fail(Time Time, FailReason Reason) : RouteSegmentRunResult;
+    public sealed record Fail(Time Time, IFailReason Reason) : RouteSegmentRunResult;
 }
