@@ -26,6 +26,6 @@ public class User : IDestination
 
     public IReadOnlyList<ReceivedMessage> GetMessages()
     {
-        return _messages.AsReadOnly<ReceivedMessage>();
+        return _messages.AsReadOnly();
     }
 }

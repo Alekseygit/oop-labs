@@ -21,6 +21,6 @@ public class FormatterArchiver : IArchiver
 
     public IReadOnlyList<string> GetMessages()
     {
-        return _messages.AsReadOnly<string>();
+        return _messages.AsReadOnly();
     }
 }
