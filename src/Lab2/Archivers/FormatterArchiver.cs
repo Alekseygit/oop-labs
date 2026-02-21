@@ -1,22 +1,26 @@
-using Itmo.ObjectOrientedProgramming.Lab2.Formatters;
-using System.Collections.ObjectModel;
+using Itmo.ObjectOrientedProgramming.Lab2.Formatters.InnerFormatters;
 
 namespace Itmo.ObjectOrientedProgramming.Lab2.Archivers;
 
 public class FormatterArchiver : IArchiver
 {
-    public FormatterArchiver()
+    private readonly IList<string> _messages;
+
+    private IInnerFormatter Formatter { get; }
+
+    public FormatterArchiver(IInnerFormatter formatter)
     {
-        Messages = new Collection<string>();
-        Formatter = new MarkdownFormatter();
+        _messages = [];
+        Formatter = formatter;
     }
-
-    public Collection<string> Messages { get; private set; }
-
-    public MarkdownFormatter Formatter { get; }
 
     public void Archive(Message message)
     {
-        Messages.Add(Formatter.FormatMessage(message));
+        _messages.Add(Formatter.FormatMessage(message));
+    }
+
+    public IReadOnlyList<string> GetMessages()
+    {
+        return _messages.AsReadOnly<string>();
     }
 }

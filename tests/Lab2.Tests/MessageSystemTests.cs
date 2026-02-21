@@ -1,5 +1,7 @@
 using Itmo.ObjectOrientedProgramming.Lab2.Archivers;
 using Itmo.ObjectOrientedProgramming.Lab2.Destinations;
+using Itmo.ObjectOrientedProgramming.Lab2.Formatters.InnerFormatters;
+using Itmo.ObjectOrientedProgramming.Lab2.Loggers;
 using Xunit;
 
 namespace Itmo.ObjectOrientedProgramming.Lab2.Tests;
@@ -17,9 +19,9 @@ public class MessageSystemTests
         user.ReceiveMessage(message);
 
         // Assert
-        Assert.Single(user.Messages);
-        Assert.Same(message, user.Messages[0].Message);
-        Assert.Equal(MessageStatus.Unread, user.Messages[0].Status);
+        Assert.Single(user.GetMessages());
+        Assert.Same(message, user.GetMessages()[0].Message);
+        Assert.Equal(MessageStatus.Unread, user.GetMessages()[0].Status);
     }
 
     [Fact]
@@ -30,7 +32,7 @@ public class MessageSystemTests
         var message = new Message("Header", "Body", Importance.Default);
         user.ReceiveMessage(message);
 
-        ReceivedMessage received = user.Messages[0];
+        ReceivedMessage received = user.GetMessages()[0];
         Assert.Equal(MessageStatus.Unread, received.Status);
 
         // Act
@@ -48,7 +50,7 @@ public class MessageSystemTests
         var message = new Message("Header", "Body", Importance.Default);
         user.ReceiveMessage(message);
 
-        ReceivedMessage received = user.Messages[0];
+        ReceivedMessage received = user.GetMessages()[0];
 
         // Act
         user.Read(received);
@@ -97,14 +99,14 @@ public class MessageSystemTests
         // Arrange
         var message = new Message("Header", "Body", Importance.Primary);
 
-        var archiver = new FormatterArchiver();
+        var archiver = new FormatterArchiver(new MarkdownFormatter());
 
         // Act
         archiver.Archive(message);
 
         // Assert
-        Assert.Single(archiver.Messages);
-        Assert.Equal("# Header/nBody/nImportance: Primary", archiver.Messages[0]);
+        Assert.Single(archiver.GetMessages());
+        Assert.Equal("# Header/nBody/nImportance: Primary", archiver.GetMessages()[0]);
     }
 
     [Fact]
@@ -124,9 +126,9 @@ public class MessageSystemTests
         topic.ReceiveMessage(lowImportanceMessage);
 
         // Assert
-        Assert.Single(user.Messages);
-        Assert.Equal(MessageStatus.Unread, user.Messages[0].Status);
-        Assert.Same(lowImportanceMessage, user.Messages[0].Message);
+        Assert.Single(user.GetMessages());
+        Assert.Equal(MessageStatus.Unread, user.GetMessages()[0].Status);
+        Assert.Same(lowImportanceMessage, user.GetMessages()[0].Message);
     }
 
     private sealed class SpyDestination : IDestination

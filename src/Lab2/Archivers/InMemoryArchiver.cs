@@ -4,15 +4,15 @@ namespace Itmo.ObjectOrientedProgramming.Lab2.Archivers;
 
 public class InMemoryArchiver : IArchiver
 {
+    private readonly Collection<Message> _messages;
+
     public InMemoryArchiver()
     {
-        Messages = new Collection<Message>();
+        _messages = new Collection<Message>();
     }
-
-    public Collection<Message> Messages { get; private set; }
 
     public void Archive(Message message)
     {
-        Messages.Add(message);
+        _messages.Add(message);
     }
 }

@@ -1,15 +1,17 @@
+using Itmo.ObjectOrientedProgramming.Lab2.Formatters.InnerFormatters;
+
 namespace Itmo.ObjectOrientedProgramming.Lab2.Formatters;
 
 public class ConsoleFormatter : IFormatter
 {
     private readonly TextWriter _writer;
 
-    private readonly MarkdownFormatter _formatter;
+    private readonly IInnerFormatter _formatter;
 
-    public ConsoleFormatter()
+    public ConsoleFormatter(IInnerFormatter formatter)
     {
         _writer = Console.Out;
-        _formatter = new MarkdownFormatter();
+        _formatter = formatter;
     }
 
     public void WriteHeader(string header)

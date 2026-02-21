@@ -15,11 +15,11 @@ public class NotificationDestination : IDestination
 
     public void ReceiveMessage(Message message)
     {
-        foreach (string keyword in _keywords)
+        bool keywordInHeader = _keywords.Any(keyword => message.Header == keyword);
+        bool keywordInBody = _keywords.Any(keyword => message.Body == keyword);
+        if (keywordInBody || keywordInHeader)
         {
-            if (message.Header != keyword && message.Body != keyword) continue;
             _notificationSystem.Notify();
-            return;
         }
     }
 }

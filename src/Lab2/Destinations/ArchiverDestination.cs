@@ -6,13 +6,13 @@ public class ArchiverDestination : IDestination
 {
     public ArchiverDestination(IArchiver archiver)
     {
-        Archiver = archiver;
+        _archiver = archiver;
     }
 
-    public IArchiver Archiver { get; }
+    private readonly IArchiver _archiver;
 
     public void ReceiveMessage(Message message)
     {
-        Archiver.Archive(message);
+        _archiver.Archive(message);
     }
 }

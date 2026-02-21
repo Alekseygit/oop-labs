@@ -1,20 +1,22 @@
+using Itmo.ObjectOrientedProgramming.Lab2.Loggers;
+
 namespace Itmo.ObjectOrientedProgramming.Lab2.Destinations;
 
 public class LoggerDestination : IDestination
 {
+    private readonly IDestination _destination;
+
+    private readonly ILogger _logger;
+
     public LoggerDestination(IDestination destination, ILogger logger)
     {
-        Destination = destination;
-        Logger = logger;
+        _destination = destination;
+        _logger = logger;
     }
-
-    public IDestination Destination { get; private set; }
-
-    public ILogger Logger { get; private set; }
 
     public void ReceiveMessage(Message message)
     {
-        Logger.Log($"Received: {message.Header}");
-        Destination.ReceiveMessage(message);
+        _logger.Log($"Received: {message.Header}");
+        _destination.ReceiveMessage(message);
     }
 }

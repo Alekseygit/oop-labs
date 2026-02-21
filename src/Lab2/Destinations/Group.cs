@@ -4,21 +4,21 @@ namespace Itmo.ObjectOrientedProgramming.Lab2.Destinations;
 
 public class Group : IDestination
 {
+    private readonly Collection<IDestination> _members;
+
     public Group()
     {
-        Members = new Collection<IDestination>();
+        _members = new Collection<IDestination>();
     }
-
-    public Collection<IDestination> Members { get; private set; }
 
     public void Add(IDestination member)
     {
-        Members.Add(member);
+        _members.Add(member);
     }
 
     public void ReceiveMessage(Message message)
     {
-        foreach (IDestination member in Members)
+        foreach (IDestination member in _members)
         {
             member.ReceiveMessage(message);
         }

@@ -1,15 +1,17 @@
+using Itmo.ObjectOrientedProgramming.Lab2.Formatters.InnerFormatters;
+
 namespace Itmo.ObjectOrientedProgramming.Lab2.Formatters;
 
 public class FileFormatter : IFormatter
 {
     private readonly string _filePath;
 
-    private readonly MarkdownFormatter _formatter;
+    private readonly IInnerFormatter _formatter;
 
-    public FileFormatter(string filePath)
+    public FileFormatter(string filePath, IInnerFormatter formatter)
     {
         _filePath = filePath;
-        _formatter = new MarkdownFormatter();
+        _formatter = formatter;
     }
 
     public void WriteHeader(string header)

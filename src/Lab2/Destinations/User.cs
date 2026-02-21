@@ -4,23 +4,28 @@ namespace Itmo.ObjectOrientedProgramming.Lab2.Destinations;
 
 public class User : IDestination
 {
+    public string Name { get; }
+
+    private readonly Collection<ReceivedMessage> _messages;
+
     public User(string name)
     {
         Name = name;
-        Messages = new Collection<ReceivedMessage>();
+        _messages = new Collection<ReceivedMessage>();
     }
-
-    public string Name { get; }
-
-    public Collection<ReceivedMessage> Messages { get; private set; }
 
     public void ReceiveMessage(Message message)
     {
-        Messages.Add(new ReceivedMessage(message));
+        _messages.Add(new ReceivedMessage(message));
     }
 
     public void Read(ReceivedMessage message)
     {
         message.Read();
+    }
+
+    public IReadOnlyList<ReceivedMessage> GetMessages()
+    {
+        return _messages.AsReadOnly<ReceivedMessage>();
     }
 }

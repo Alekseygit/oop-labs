@@ -1,6 +1,6 @@
-namespace Itmo.ObjectOrientedProgramming.Lab2.Formatters;
+namespace Itmo.ObjectOrientedProgramming.Lab2.Formatters.InnerFormatters;
 
-public class MarkdownFormatter
+public class MarkdownFormatter : IInnerFormatter
 {
     public string FormatHeader(string header)
     {
